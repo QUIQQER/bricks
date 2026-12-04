@@ -28,27 +28,35 @@
     </div>
     <div class="quiqqer-textImage-box quiqqer-textImage-content {$textWidthClass} mobile-grid-100"
          style="align-items: {$textPosition};">
-        <div class="quiqqer-textImage-content-inner default-content">
+        <div class="quiqqer-textImage-content-inner">
             {if $this->getAttribute('showTitle') && $this->getAttribute('frontendTitle')}
             <header>
                 <h1>{$this->getAttribute('frontendTitle')}</h1>
             </header>
             {/if}
 
-            {$this->getAttribute('content')}
+            {if $this->getAttribute('content') != ''}
+            <div class="default-content">
+                {$this->getAttribute('content')}
+            </div>
+            {/if}
         </div>
     </div>
     {else}
     <div class="quiqqer-textImage-box quiqqer-textImage-content {$textWidthClass} mobile-grid-100"
          style="align-items: {$textPosition};">
-        <div class="quiqqer-textImage-content-inner default-content">
+        <div class="quiqqer-textImage-content-inner">
             {if $this->getAttribute('showTitle') && $this->getAttribute('frontendTitle')}
             <header>
                 <h1>{$this->getAttribute('frontendTitle')}</h1>
             </header>
             {/if}
 
-            {$this->getAttribute('content')}
+            {if $this->getAttribute('content') != ''}
+            <div class="default-content">
+                {$this->getAttribute('content')}
+            </div>
+            {/if}
         </div>
     </div>
     <div class="quiqqer-textImage-box quiqqer-textImage-image {$fullImageHeight} {$imgWidthClass} {$imageZoomClass} mobile-grid-100">
