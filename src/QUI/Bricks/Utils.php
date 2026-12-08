@@ -81,9 +81,10 @@ class Utils
     }
 
     /**
-     * Return the template bricks from an XML file
+     * Return the template areas from an XML file.
+     * An area can restrict its availability with a comma-separated site-type attribute.
      *
-     * @param string $file - path to xm file
+     * @param string $file - path to XML file
      * @param bool|string $layoutType - optional, return only the bricks for the specific layout type
      * @param bool|string $siteType - optional, return only the bricks for the specific site type
      *
@@ -121,28 +122,58 @@ class Utils
             );
         }
 
-
+        $requestedSiteType = $siteType ? self::normalizeAreaSiteType((string)$siteType) : '';
         $list = [];
 
-        if ($globalAreas && $globalAreas->length) {
-            foreach ($globalAreas as $Area) {
-                $list[] = self::parseAreaToArray($Area, $Path);
+        foreach ([$globalAreas, $typeAreas, $siteTypeAreas] as $areaNodes) {
+            if ($areaNodes === false) {
+                continue;
             }
-        }
 
-        if ($typeAreas && $typeAreas->length) {
-            foreach ($typeAreas as $Area) {
-                $list[] = self::parseAreaToArray($Area, $Path);
-            }
-        }
+            foreach ($areaNodes as $Area) {
+                if (!$Area instanceof DOMElement) {
+                    continue;
+                }
 
-        if ($siteTypeAreas && $siteTypeAreas->length) {
-            foreach ($siteTypeAreas as $Area) {
+                if (
+                    $requestedSiteType !== ''
+                    && !self::matchesAreaSiteType($Area->getAttribute('site-type'), $requestedSiteType)
+                ) {
+                    continue;
+                }
+
                 $list[] = self::parseAreaToArray($Area, $Path);
             }
         }
 
         return $list;
+    }
+
+    private static function matchesAreaSiteType(string $siteTypes, string $requestedSiteType): bool
+    {
+        $hasRestriction = false;
+
+        foreach (explode(',', $siteTypes) as $siteType) {
+            $siteType = trim($siteType);
+
+            if ($siteType === '') {
+                continue;
+            }
+
+            $hasRestriction = true;
+
+            if (self::normalizeAreaSiteType($siteType) === $requestedSiteType) {
+                return true;
+            }
+        }
+
+        return !$hasRestriction;
+    }
+
+    private static function normalizeAreaSiteType(string $siteType): string
+    {
+        // Existing templates use products/category for quiqqer/products:types/category.
+        return preg_replace('~^quiqqer/([^:/]+):types/(.+)$~D', '$1/$2', $siteType) ?? $siteType;
     }
 
     public static function getGlobalTemplateAreasFromXML(): void
