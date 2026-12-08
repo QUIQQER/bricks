@@ -18,6 +18,17 @@ define('package/quiqqer/bricks/bin/Site/Category', [
 ], function (QUI, QUIControl, QUILoader, QUIAjax, QUILocale, Permissions, Area) {
     "use strict";
 
+    function getSavedAreas(Site) {
+        const savedAreas = Site.getAttribute('quiqqer.bricks.areas');
+
+        try {
+            const areas = JSON.parse(savedAreas || '{}');
+            return areas && typeof areas === 'object' ? areas : {};
+        } catch {
+            return {};
+        }
+    }
+
     return new Class({
 
         Extends: QUIControl,
@@ -113,36 +124,18 @@ define('package/quiqqer/bricks/bin/Site/Category', [
                     return;
                 }
 
-                let i, len, data, AC;
+                const areas = getSavedAreas(Site);
 
-                let Site = self.getAttribute('Site'),
-                    areas = Site.getAttribute('quiqqer.bricks.areas');
+                for (const brickArea of bricks) {
+                    const AreaControl = self.$insertBrickAreaEdit(brickArea);
+                    const placements = areas[AreaControl.getAttribute('name')];
 
-                if (areas) {
-                    areas = JSON.decode(areas);
-                }
-
-                const loadData = function (brickData) {
-                    AC.addBrick(brickData);
-                };
-
-                for (i = 0, len = bricks.length; i < len; i++) {
-                    AC = self.$insertBrickAreaEdit(bricks[i]);
-
-                    if (typeof areas[AC.getAttribute('name')] === 'undefined') {
+                    if (!placements || typeof placements !== 'object') {
                         continue;
                     }
 
-                    data = areas[AC.getAttribute('name')];
-
-                    if (!data) {
-                        continue;
-                    }
-
-                    if (typeOf(data) === 'object') {
-                        Object.each(data, loadData);
-                    } else if (data && typeof data.each !== 'undefined') {
-                        data.each(loadData);
+                    for (const placement of Object.values(placements)) {
+                        AreaControl.addBrick(placement);
                     }
                 }
 
@@ -175,22 +168,22 @@ define('package/quiqqer/bricks/bin/Site/Category', [
          * Update the internal site object
          */
         updateSite: function () {
-            let i, len, AC;
-
-            const Site = this.getAttribute('Site'),
-                areas = {};
-
-            for (i = 0, len = this.areas.length; i < len; i++) {
-                AC = this.areas[i];
-
-                areas[AC.getAttribute('name')] = AC.getData(true);
+            if (this.areas.length === 0) {
+                return;
             }
 
-            Site.setAttribute('quiqqer.bricks.areas', JSON.encode(areas));
+            const Site = this.getAttribute('Site');
+            const areas = {...getSavedAreas(Site)};
+
+            for (const area of this.areas) {
+                areas[area.getAttribute('name')] = area.getData(true);
+            }
+
+            Site.setAttribute('quiqqer.bricks.areas', JSON.stringify(areas));
         },
 
         $onSiteSave: function (Site) {
-            const areas = JSON.parse(Site.getAttribute('quiqqer.bricks.areas') || '{}');
+            const areas = getSavedAreas(Site);
             for (const area of this.areas) {
                 area.applySavedPlacementIds(areas[area.getAttribute('name')] || []);
             }

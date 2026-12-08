@@ -123,6 +123,72 @@ XML
         $this->assertContains('siteTypeArea', $names);
     }
 
+    public function testGetTemplateAreasFromXmlWithSiteTypeAttributes(): void
+    {
+        $xmlFile = $this->tmpDir . '/template.xml';
+
+        file_put_contents($xmlFile, <<<'XML'
+<?xml version="1.0"?>
+<quiqqer>
+  <bricks>
+    <templateAreas>
+      <areas>
+        <area name="globalArea"/>
+        <area name="emptyRestriction" site-type=" , "/>
+        <area name="sidebar" site-type=" products/category, , quiqqer/productsearch:types/search "/>
+        <area name="vendorArea" site-type="vendor/products:types/category"/>
+      </areas>
+      <layouts>
+        <layout layout="layoutA">
+          <area name="layoutArea" site-type="products/category"/>
+        </layout>
+      </layouts>
+      <siteTypes>
+        <type type="quiqqer/products:types/category">
+          <area name="legacyArea"/>
+          <area name="conflictingRestriction" site-type="standard"/>
+        </type>
+      </siteTypes>
+    </templateAreas>
+  </bricks>
+</quiqqer>
+XML
+        );
+
+        $this->assertSame(
+            ['globalArea', 'emptyRestriction', 'sidebar', 'layoutArea', 'legacyArea'],
+            array_column(Utils::getTemplateAreasFromXML($xmlFile, 'layoutA', 'quiqqer/products:types/category'), 'name')
+        );
+        $this->assertSame(
+            ['globalArea', 'emptyRestriction', 'sidebar', 'legacyArea'],
+            array_column(Utils::getTemplateAreasFromXML($xmlFile, 'layoutB', 'quiqqer/products:types/category'), 'name')
+        );
+        $this->assertSame(
+            ['globalArea', 'emptyRestriction', 'sidebar'],
+            array_column(Utils::getTemplateAreasFromXML($xmlFile, 'layoutA', 'quiqqer/productsearch:types/search'), 'name')
+        );
+        $this->assertSame(
+            ['globalArea', 'emptyRestriction', 'vendorArea'],
+            array_column(Utils::getTemplateAreasFromXML($xmlFile, 'layoutA', 'vendor/products:types/category'), 'name')
+        );
+        $this->assertSame(
+            ['globalArea', 'emptyRestriction'],
+            array_column(Utils::getTemplateAreasFromXML($xmlFile, 'layoutA', 'standard'), 'name')
+        );
+        $this->assertSame(
+            [
+                'globalArea',
+                'emptyRestriction',
+                'sidebar',
+                'vendorArea',
+                'layoutArea',
+                'legacyArea',
+                'conflictingRestriction'
+            ],
+            array_column(Utils::getTemplateAreasFromXML($xmlFile), 'name')
+        );
+    }
+
     public function testParseAreaToArrayDefaultsWithoutAttributes(): void
     {
         $doc = new DOMDocument();
