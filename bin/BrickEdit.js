@@ -1343,6 +1343,7 @@ define('package/quiqqer/bricks/bin/BrickEdit', [
                     if (typeof description !== 'undefined' && description !== '') {
                         new Element('div', {
                             'class': 'field-container-item-desc',
+                            'data-name': 'settingDescription',
                             html: description
                         }).inject(Row.getElement('td'));
                     }

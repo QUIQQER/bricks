@@ -2,14 +2,18 @@ define('package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps', [
 
     'qui/QUI',
     'qui/controls/Control',
-    'qui/controls/buttons/Button',
     'qui/controls/loader/Loader',
     'Locale'
 
-], function (QUI, QUIControl, QUIButton, QUILoader, QUILocale) {
+], function (QUI, QUIControl, QUILoader, QUILocale) {
     "use strict";
 
     const lg = 'quiqqer/bricks';
+    const labels = {
+        preferences: 'brick.control.simplegooglemaps.frontend.allowPreferences',
+        statistics: 'brick.control.simplegooglemaps.frontend.allowStatistics',
+        marketing: 'brick.control.simplegooglemaps.frontend.allowMarketing'
+    };
 
     return new Class({
 
@@ -17,7 +21,8 @@ define('package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps', [
         Type: 'package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps',
 
         Binds: [
-            'onIframeLoad'
+            'onIframeLoad',
+            'syncConsent'
         ],
 
         initialize: function (options) {
@@ -27,7 +32,8 @@ define('package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps', [
             this.MapContainer = null;
 
             this.addEvents({
-                onImport: this.$onImport
+                onImport: this.$onImport,
+                onDestroy: () => QUI.removeEvent('cookieCategoriesAccepted', this.syncConsent)
             });
 
         },
@@ -36,54 +42,63 @@ define('package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps', [
          * event : on import
          */
         $onImport: function () {
-            const self = this;
+            this.$Elm = this.getElm();
+            this.Wrapper = this.$Elm.querySelector('[data-name="mapWrapper"]');
+            this.MapContainer = this.Wrapper?.querySelector('[data-name="map"]');
+            if (!this.MapContainer) {
+                return;
+            }
 
             this.Loader = new QUILoader({
                 'type': 'ball-clip-rotate'
             });
-
-            this.$Elm = this.getElm();
-            this.Wrapper = this.$Elm.getElement('.simpleGoogleMap-wrapper');
-            this.MapContainer = this.$Elm.getElement('.simpleGoogleMap');
-
-            this.$Elm.setStyle('opacity', 0);
-
-            this.Wrapper.setStyle(
-                'backgroundImage', 'url(' + this.$Elm.getAttribute('data-qui-imgUrl') + ')'
-            );
-
+            this.$Elm.style.opacity = '0';
+            this.Wrapper.style.backgroundImage = 'url(' + this.$Elm.getAttribute('data-qui-imgUrl') + ')';
             this.Loader.inject(this.MapContainer);
 
-            this.createElm().then(function () {
-                self.showMapWrapper();
-            });
+            const ref = this.$Elm.getAttribute('data-qui-cookie');
+            this.category = window.GDPR?.manualCookieCategories?.[ref];
+            if (this.category === 'essential') {
+                this.activeMaps();
+            } else {
+                this.createElm();
+                if (Object.hasOwn(labels, this.category)) {
+                    QUI.addEvent('cookieCategoriesAccepted', this.syncConsent);
+                    this.syncConsent();
+                }
+            }
+            this.showMapWrapper();
         },
 
-        /**
-         * Create all needed elements
-         *
-         * @returns {Promise}
-         */
         createElm: function () {
-            const self = this;
-            return new Promise(function (resolve) {
-                self.Button = new Element('button', {
-                    'class': 'btn btn-large btn-active-map',
-                    html: QUILocale.get(lg, 'brick.control.simplegooglemaps.frontend.buttonShow'),
-                    events: {
-                        click: function () {
-                            self.Loader.show();
-
-                            self.Button.destroy();
-                            self.activeMaps();
-                        }
-                    }
-                });
-
-                self.Button.inject(self.MapContainer);
-
-                resolve();
+            const button = document.createElement('button');
+            const hasCategory = Object.hasOwn(labels, this.category);
+            const label = hasCategory ? labels[this.category] : 'brick.control.simplegooglemaps.frontend.buttonShow';
+            button.type = 'button';
+            button.className = 'btn btn-large btn-active-map';
+            button.textContent = QUILocale.get(lg, label);
+            button.addEventListener('click', () => {
+                if (hasCategory) {
+                    window.GDPR.acceptCookieCategory(this.category);
+                }
+                this.activeMaps();
             });
+            this.MapContainer.appendChild(button);
+            this.Button = button;
+            return Promise.resolve();
+        },
+
+        syncConsent: function () {
+            const gdpr = window.GDPR;
+            const accepted = gdpr.isCookieCategoryAccepted(this.category);
+            if (accepted && !(gdpr.settings.showBannerOnCookieChange && gdpr.areAcceptedCookiesOutdated())) {
+                this.activeMaps();
+            } else if (this.Iframe) {
+                this.Iframe.remove();
+                this.Iframe = null;
+                this.Loader.hide();
+                this.MapContainer.appendChild(this.Button);
+            }
         },
 
         /**
@@ -107,21 +122,21 @@ define('package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps', [
          * Active Google Maps
          */
         activeMaps: function () {
-            const self = this;
+            if (this.Iframe) {
+                return;
+            }
 
-            this.Iframe = new Element('iframe', {
-                'class': 'simpleGoogleMap-iframe',
-                styles: {
-                    opacity: 0
-                },
-                src: this.$Elm.getAttribute('data-qui-url'),
-                events: {
-                    load: self.onIframeLoad
-                }
-            });
+            this.Button?.remove();
+            this.Loader.show();
 
-            this.Iframe.inject(this.MapContainer);
-
+            const iframe = document.createElement('iframe');
+            iframe.className = 'simpleGoogleMap-iframe';
+            iframe.title = 'Google Maps';
+            iframe.style.opacity = '0';
+            iframe.addEventListener('load', this.onIframeLoad);
+            iframe.src = this.$Elm.getAttribute('data-qui-url');
+            this.Iframe = iframe;
+            this.MapContainer.appendChild(iframe);
         },
 
         /**

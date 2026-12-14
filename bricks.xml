@@ -1341,6 +1341,14 @@
                     </description>
                 </setting>
 
+                <setting name="cookieRef" type="hidden"
+                         data-qui="package/quiqqer/bricks/bin/Controls/backend/GoogleMapsCookie">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.cookie"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.cookie.desc"/>
+                    </description>
+                </setting>
+
                 <setting name="template" type="select">
                     <locale group="quiqqer/bricks"
                             var="brick.control.simplegooglemaps.settings.template"/>

@@ -9,8 +9,8 @@
     {$this->getAttribute('content')}
 </div>
 {/if}
-<div class="simpleGoogleMap-wrapper">
-    <div class="simpleGoogleMap">
+<div class="simpleGoogleMap-wrapper" data-name="mapWrapper">
+    <div class="simpleGoogleMap" data-name="map">
         {if !$preventLoadMap}
         <iframe class="simpleGoogleMap-iframe" src="{$url}" loading="lazy"></iframe>
         {/if}

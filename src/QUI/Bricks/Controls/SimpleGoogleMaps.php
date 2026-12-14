@@ -50,14 +50,13 @@ class SimpleGoogleMaps extends QUI\Control
 
         $url = 'https://www.google.com/maps/embed/v1/place?' . $query . "&zoom=" . $zoom;
 
-        $isGdprInstalled = QUI::getPackageManager()->isInstalled('quiqqer/gdpr');
-
         if ($preventLoadMap) {
             $imgUrl = URL_OPT_DIR . 'quiqqer/bricks/bin/images/SimpleGoogleMapsBackground1.png';
 
             $this->setAttributes([
                 'qui-class' => "package/quiqqer/bricks/bin/Controls/SimpleGoogleMaps",
                 'data-qui-url' => $url,
+                'data-qui-cookie' => $this->getAttribute('cookieRef') ?: '',
                 'data-qui-imgUrl' => $imgUrl
             ]);
         }

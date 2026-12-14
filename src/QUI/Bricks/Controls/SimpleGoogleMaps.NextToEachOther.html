@@ -6,8 +6,8 @@
 
 <div class="simpleGoogleMap-nextToEachOther {if $mapPosition}{$mapPosition}{/if}">
     <div class="simpleGoogleMap-nextToEachOther-mapContainer">
-        <div class="simpleGoogleMap-wrapper">
-            <div class="simpleGoogleMap">
+        <div class="simpleGoogleMap-wrapper" data-name="mapWrapper">
+            <div class="simpleGoogleMap" data-name="map">
                 {if !$preventLoadMap}
                 <iframe class="simpleGoogleMap-iframe" src="{$url}"></iframe>
                 {/if}

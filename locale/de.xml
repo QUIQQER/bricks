@@ -794,11 +794,29 @@ Dieser Inhalt ersetzt den Baustein-Inhalt nicht. Du kannst weiterhin über dem S
         <locale name="pdfPreview.viewer.slider" context="frontend">
             <de><![CDATA[Seite wählen]]></de>
         </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.missing" context="administration">
+            <de><![CDATA[Für die Zuordnung ist das optionale GDPR-Modul erforderlich.]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.update" context="administration">
+            <de><![CDATA[Bitte aktualisieren Sie das GDPR-Modul, um einen Eintrag auszuwählen.]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.denied" context="administration">
+            <de><![CDATA[Die Berechtigung zur Cookie-Verwaltung fehlt.]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.disabled" context="administration">
+            <de><![CDATA[Der Cookie-Banner ist für dieses Projekt deaktiviert. Die Karte lädt nur per Klick.]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.error" context="administration">
+            <de><![CDATA[Cookie-Einträge konnten nicht geladen werden.]]></de>
+        </locale>
         <locale name="pdfPreview.viewer.pages" context="frontend">
             <de><![CDATA[Seiten [from]–[to] von [total]]]></de>
         </locale>
     </groups>
     <groups name="quiqqer/bricks" datatype="php">
+        <locale name="brick.control.simplegooglemaps.cookiePurpose">
+            <de><![CDATA[Zeigt eine interaktive Karte von Google Maps an.]]></de>
+        </locale>
         <locale name="Provider.Rest.title">
             <de><![CDATA[QUIQQER Bausteine REST API]]></de>
         </locale>
@@ -1862,8 +1880,13 @@ M&ouml;chten Sie die Bausteine aus der Bausteinzone entfernen?</p>]]></de>
             <de><![CDATA[Automatisches Laden verhindern]]></de>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.preventLoadMap.desc" context="administration">
-            <de>
-                <![CDATA[Der Benutzer muss per Button Klick erlauben, die Google Karte zu laden. Wenn der Benutzer zuvor die erforderlichen Cookies zugelassen hat und das Modul "QUIQQER - DSGVO (GDPR)" (<code>quiqqer/gdpr</code>) installiert ist, wird die Google-Karte automatisch geladen. Eine wiederholte Zustimmung durch den Benutzer ist in diesem Fall nicht erforderlich.]]></de>
+            <de><![CDATA[Ist die Option aus, lädt die Karte ohne Rückfrage. Ist sie aktiv, gilt die Kategorie des gewählten Cookie-Eintrags. „Notwendig“ lädt die Karte sofort, ohne Zuordnung ist ein Klick erforderlich.]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie" context="administration">
+            <de><![CDATA[Cookie-Eintrag]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie.desc" context="administration">
+            <de><![CDATA[Wähle einen Eintrag für dieses Projekt und diese Sprache oder lege einen an. „Übernehmen“ speichert den Eintrag sofort im GDPR-Modul. Speichere den Baustein, um die Zuordnung zu übernehmen.]]></de>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.template" context="administration">
             <de><![CDATA[Template]]></de>
@@ -1901,6 +1924,15 @@ M&ouml;chten Sie die Bausteine aus der Bausteinzone entfernen?</p>]]></de>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.api" context="administration">
             <de><![CDATA[API Key]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowStatistics" context="frontend">
+            <de><![CDATA[Statistiken erlauben und Karte laden]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowMarketing" context="frontend">
+            <de><![CDATA[Marketing erlauben und Karte laden]]></de>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowPreferences" context="frontend">
+            <de><![CDATA[Präferenzen erlauben und Karte laden]]></de>
         </locale>
         <locale name="brick.control.simplegooglemaps.frontend.buttonShow" context="frontend">
             <de><![CDATA[Google Maps aktivieren]]></de>

@@ -783,11 +783,29 @@
         <locale name="pdfPreview.viewer.slider" context="frontend">
             <pl><![CDATA[Wybierz stronę]]></pl>
         </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.missing" context="administration">
+            <pl><![CDATA[Aby powiązać wpis, zainstaluj opcjonalny moduł GDPR.]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.update" context="administration">
+            <pl><![CDATA[Zaktualizuj moduł GDPR, aby wybrać wpis.]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.denied" context="administration">
+            <pl><![CDATA[Brak uprawnień do zarządzania plikami cookie.]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.disabled" context="administration">
+            <pl><![CDATA[Baner plików cookie jest wyłączony w tym projekcie. Mapa ładuje się tylko po kliknięciu.]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.error" context="administration">
+            <pl><![CDATA[Nie udało się wczytać plików cookie.]]></pl>
+        </locale>
         <locale name="pdfPreview.viewer.pages" context="frontend">
             <pl><![CDATA[Strony [from]–[to] z [total]]]></pl>
         </locale>
     </groups>
     <groups name="quiqqer/bricks" datatype="php">
+        <locale name="brick.control.simplegooglemaps.cookiePurpose">
+            <pl><![CDATA[Wyświetla interaktywną mapę Google Maps.]]></pl>
+        </locale>
         <locale name="Provider.Rest.title">
             <pl><![CDATA[API REST bloków QUIQQER]]></pl>
         </locale>
@@ -1794,7 +1812,13 @@
             <pl><![CDATA[Wyłącz automatyczne wczytywanie]]></pl>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.preventLoadMap.desc" context="administration">
-            <pl><![CDATA[Użytkownik musi zezwolić na wczytanie mapy Google przyciskiem. Jeśli wcześniej zaakceptował wymagane pliki cookie i zainstalowano moduł „QUIQQER - GDPR” (<code>quiqqer/gdpr</code>), mapa wczyta się automatycznie bez ponownego pytania o zgodę.]]></pl>
+            <pl><![CDATA[Po wyłączeniu tej opcji mapa ładuje się bez pytania. Po jej włączeniu obowiązuje kategoria wybranego pliku cookie. Mapy oznaczone jako niezbędne ładują się od razu. Bez powiązanego wpisu wymagane jest kliknięcie.]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie" context="administration">
+            <pl><![CDATA[Wpis cookie]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie.desc" context="administration">
+            <pl><![CDATA[Wybierz lub utwórz wpis dla tego projektu i języka. Zatwierdzenie od razu zapisuje wpis w module GDPR. Zapisz blok, aby powiązać go z wpisem.]]></pl>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.template" context="administration">
             <pl><![CDATA[Szablon]]></pl>
@@ -1831,6 +1855,15 @@
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.api" context="administration">
             <pl><![CDATA[Klucz API]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowStatistics" context="frontend">
+            <pl><![CDATA[Zezwól na statystyki i wczytaj mapę]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowMarketing" context="frontend">
+            <pl><![CDATA[Zezwól na marketing i wczytaj mapę]]></pl>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowPreferences" context="frontend">
+            <pl><![CDATA[Zezwól na preferencje i wczytaj mapę]]></pl>
         </locale>
         <locale name="brick.control.simplegooglemaps.frontend.buttonShow" context="frontend">
             <pl><![CDATA[Włącz Google Maps]]></pl>

@@ -793,11 +793,29 @@ This content does not replace the block content. You can still place the brick t
         <locale name="pdfPreview.viewer.slider" context="frontend">
             <en><![CDATA[Choose page]]></en>
         </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.missing" context="administration">
+            <en><![CDATA[Install the optional GDPR module to link an entry.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.update" context="administration">
+            <en><![CDATA[Update the GDPR module to select an entry.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.denied" context="administration">
+            <en><![CDATA[You do not have permission to manage cookies.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.disabled" context="administration">
+            <en><![CDATA[The cookie banner is disabled for this project. The map only loads on click.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.error" context="administration">
+            <en><![CDATA[Could not load cookie entries.]]></en>
+        </locale>
         <locale name="pdfPreview.viewer.pages" context="frontend">
             <en><![CDATA[Pages [from]–[to] of [total]]]></en>
         </locale>
     </groups>
     <groups name="quiqqer/bricks" datatype="php">
+        <locale name="brick.control.simplegooglemaps.cookiePurpose">
+            <en><![CDATA[Displays an interactive map from Google Maps.]]></en>
+        </locale>
         <locale name="Provider.Rest.title">
             <en><![CDATA[QUIQQER Bricks REST API]]></en>
         </locale>
@@ -1854,8 +1872,13 @@ This content does not replace the block content. You can still place the brick t
             <en><![CDATA[Disable auto loading]]></en>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.preventLoadMap.desc" context="administration">
-            <en>
-                <![CDATA[The user must explicitly allow the Google map to be loaded by clicking a button. If the user has previously allowed the required cookies and the "QUIQQER - GDPR" module (<code>quiqqer/gdpr</code>) is installed, the Google map will be loaded automatically. In this case, repeated user consent is not required.]]></en>
+            <en><![CDATA[When this option is off, the map loads without asking. When it is on, the selected cookie category applies. Essential maps load immediately. Without a linked entry, a click is required.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie" context="administration">
+            <en><![CDATA[Cookie entry]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie.desc" context="administration">
+            <en><![CDATA[Choose or create an entry for this project and language. Applying the dialog saves the entry in the GDPR module immediately. Save the block to link the entry.]]></en>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.template" context="administration">
             <en><![CDATA[Template]]></en>
@@ -1893,6 +1916,15 @@ This content does not replace the block content. You can still place the brick t
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.api" context="administration">
             <en><![CDATA[API Key]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowStatistics" context="frontend">
+            <en><![CDATA[Allow statistics and load map]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowMarketing" context="frontend">
+            <en><![CDATA[Allow marketing and load map]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowPreferences" context="frontend">
+            <en><![CDATA[Allow preferences and load map]]></en>
         </locale>
         <locale name="brick.control.simplegooglemaps.frontend.buttonShow" context="frontend">
             <en><![CDATA[Enable Google Maps]]></en>

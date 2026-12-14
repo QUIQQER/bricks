@@ -782,11 +782,29 @@
         <locale name="pdfPreview.viewer.slider" context="frontend">
             <fr><![CDATA[Choisir la page]]></fr>
         </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.missing" context="administration">
+            <fr><![CDATA[Le module GDPR facultatif est requis pour associer une entrée.]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.update" context="administration">
+            <fr><![CDATA[Mettez à jour le module GDPR pour sélectionner une entrée.]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.denied" context="administration">
+            <fr><![CDATA[Vous ne pouvez pas gérer les cookies.]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.disabled" context="administration">
+            <fr><![CDATA[La bannière de cookies est désactivée pour ce projet. La carte ne se charge qu’au clic.]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.error" context="administration">
+            <fr><![CDATA[Impossible de charger les cookies.]]></fr>
+        </locale>
         <locale name="pdfPreview.viewer.pages" context="frontend">
             <fr><![CDATA[Pages [from]–[to] sur [total]]]></fr>
         </locale>
     </groups>
     <groups name="quiqqer/bricks" datatype="php">
+        <locale name="brick.control.simplegooglemaps.cookiePurpose">
+            <fr><![CDATA[Affiche une carte interactive de Google Maps.]]></fr>
+        </locale>
         <locale name="Provider.Rest.title">
             <fr><![CDATA[API REST des blocs QUIQQER]]></fr>
         </locale>
@@ -1791,7 +1809,13 @@
             <fr><![CDATA[Désactiver le chargement automatique]]></fr>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.preventLoadMap.desc" context="administration">
-            <fr><![CDATA[L’utilisateur doit autoriser le chargement de la carte Google en cliquant sur un bouton. S’il a déjà accepté les cookies nécessaires et que le module « QUIQQER - GDPR » (<code>quiqqer/gdpr</code>) est installé, la carte se charge automatiquement sans nouvelle demande de consentement.]]></fr>
+            <fr><![CDATA[Si cette option est désactivée, la carte se charge sans confirmation. Si elle est activée, la catégorie du cookie sélectionné s’applique. Les cartes nécessaires se chargent immédiatement. Sans entrée associée, un clic est requis.]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie" context="administration">
+            <fr><![CDATA[Entrée de cookie]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie.desc" context="administration">
+            <fr><![CDATA[Choisissez ou créez une entrée pour ce projet et cette langue. La validation enregistre immédiatement l’entrée dans le module GDPR. Enregistrez le bloc pour l’associer à cette entrée.]]></fr>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.template" context="administration">
             <fr><![CDATA[Modèle]]></fr>
@@ -1828,6 +1852,15 @@
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.api" context="administration">
             <fr><![CDATA[Clé API]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowStatistics" context="frontend">
+            <fr><![CDATA[Autoriser les statistiques et charger la carte]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowMarketing" context="frontend">
+            <fr><![CDATA[Autoriser le marketing et charger la carte]]></fr>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowPreferences" context="frontend">
+            <fr><![CDATA[Autoriser les préférences et charger la carte]]></fr>
         </locale>
         <locale name="brick.control.simplegooglemaps.frontend.buttonShow" context="frontend">
             <fr><![CDATA[Activer Google Maps]]></fr>
