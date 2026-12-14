@@ -1,6 +1,6 @@
 ---
 name: quiqqer_bricks_create_and_edit_blocks
-description: Use when creating or editing brick instances in a QUIQQER project (editorial work on content, settings, and custom CSS), especially when working from a screenshot or visual example or setting internal links. Not for developing new brick types in packages. Prefer existing bricks and the active template's design system, and treat visual references as direction, not as a pixel-perfect blueprint.
+description: Use when creating or editing brick instances in a QUIQQER project (editorial work on content, settings, and custom CSS), especially when configuring Google Maps and cookie consent, working from a screenshot or visual example, or setting internal links. Not for developing new brick types in packages. Prefer existing bricks and the active template's design system, and treat visual references as direction, not as a pixel-perfect blueprint.
 category: content
 ---
 
@@ -33,6 +33,26 @@ settings, and custom CSS (for example through the bricks MCP tools).
 - Omit `settings` or `customfields` from an update when they are not being changed.
 - After creating or updating a brick, load it again with `quiqqer_bricks_get` and confirm that the intended
   values changed while unrelated content, attributes, settings, and custom fields stayed intact.
+
+## Google Maps and cookie consent
+
+For **Simple Google Maps** (`\QUI\Bricks\Controls\SimpleGoogleMaps`), see the
+[Google Maps guide](../../docs/google-maps.md) for editor steps and loading behaviour.
+
+- Check the brick's project, language and any page overrides. Preserve `api`, `preventLoadMap`
+  and `cookieRef` when editing the address, zoom or layout. Keep API keys out of reports.
+- For click-to-load, set `preventLoadMap` to `true` and leave `cookieRef` empty. Setting
+  `preventLoadMap` to `false` bypasses consent even when a reference is stored.
+- For category consent, keep `preventLoadMap` enabled. Use a verified manual GDPR entry from
+  the same project and language. The reference format is `<project>/<language>/<id>`.
+  Never guess an ID, match by name alone or copy a reference across projects or languages.
+- Follow the site owner's category choice. Use **Required** (`essential`) only on explicit
+  request because it loads the map immediately. Editing a shared entry affects every linked
+  brick. A visitor grants consent to the entire category.
+- If the available tools cannot verify an entry, ask the editor to select it in **Cookie entry**.
+  Keep new maps click-to-load when GDPR is unavailable. Preserve existing links during updates.
+- Verify the public page before consent and on a return visit in the same browser. For a
+  consent-based map, confirm that the iframe appears only after valid category consent.
 
 ## Working Style
 

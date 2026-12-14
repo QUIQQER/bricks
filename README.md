@@ -39,6 +39,12 @@ Installation
 The package name: quiqqer/bricks
 
 
+Documentation
+-------------
+
+- [Google Maps – configuration and cookie consent](docs/google-maps.md)
+
+
 Contribution
 ----------
 
