@@ -8,6 +8,7 @@
     <div class="simpleGoogleMap-nextToEachOther-mapContainer">
         <div class="simpleGoogleMap-wrapper" data-name="mapWrapper">
             <div class="simpleGoogleMap" data-name="map">
+                {$consentHtml}
                 {if !$preventLoadMap}
                 <iframe class="simpleGoogleMap-iframe" src="{$url}"></iframe>
                 {/if}
@@ -15,9 +16,26 @@
         </div>
     </div>
 
-    {if  $this->getAttribute('content') != ""}
+    {if $addressPosition || $this->getAttribute('content') != ""}
     <div class="simpleGoogleMap-nextToEachOther-contentContainer">
+        {if $addressPosition}
+        {capture name=address}
+        <address class="quiqqer-bricks-controls-simpleGoogleMaps__contentAddress quiqqer-bricks-controls-simpleGoogleMaps__contentAddress--{$addressPosition}">
+            <svg class="quiqqer-bricks-controls-simpleGoogleMaps__contentAddressPin" viewBox="0 0 24 30"
+                 aria-hidden="true" focusable="false">
+                <path d="M12 0a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 0zm0 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+            </svg>
+            <span class="quiqqer-bricks-controls-simpleGoogleMaps__contentAddressLines">
+                {foreach $addressLines as $line}
+                <span>{$line|escape:'html'}</span>
+                {/foreach}
+            </span>
+        </address>
+        {/capture}
+        {/if}
+        {if $addressPosition === 'above'}{$smarty.capture.address}{/if}
         {$this->getAttribute('content')}
+        {if $addressPosition === 'below'}{$smarty.capture.address}{/if}
     </div>
     {/if}
 </div>

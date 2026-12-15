@@ -816,6 +816,18 @@ This content does not replace the block content. You can still place the brick t
         <locale name="brick.control.simplegooglemaps.cookiePurpose">
             <en><![CDATA[Displays an interactive map from Google Maps.]]></en>
         </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.consentTitle">
+            <en><![CDATA[Map from Google Maps]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.consentText">
+            <en><![CDATA[Loading the map sends data such as the IP address to Google.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.addressTitle">
+            <en><![CDATA[Interactive map]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.switchOffTitle">
+            <en><![CDATA[Map is switched off]]></en>
+        </locale>
         <locale name="Provider.Rest.title">
             <en><![CDATA[QUIQQER Bricks REST API]]></en>
         </locale>
@@ -1879,6 +1891,93 @@ This content does not replace the block content. You can still place the brick t
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.cookie.desc" context="administration">
             <en><![CDATA[Choose or create an entry for this project and language. Applying the dialog saves the entry in the GDPR module immediately. Save the block to link the entry.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview" context="administration">
+            <en><![CDATA[Map preview]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview.desc" context="administration">
+            <en><![CDATA[Image behind the placeholder while the map is not loaded. It is a drawn map without labels shipped with the package; nothing is loaded from Google.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview.blur" context="administration">
+            <en><![CDATA[Blurred]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview.gray" context="administration">
+            <en><![CDATA[Gray]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout" context="administration">
+            <en><![CDATA[Placeholder view]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.desc" context="administration">
+            <en><![CDATA[Glass card: notice and button on a floating card. Address: pin with the address from street, ZIP code and city, button in a bar at the bottom. Switch: header bar with a switch that disappears once the map loads. Corner chip: a small button at the bottom right that leaves the preview almost free; suits narrow columns.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.glass" context="administration">
+            <en><![CDATA[Glass card (notice on a floating card)]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.address" context="administration">
+            <en><![CDATA[Address on the preview (pin with address)]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.switch" context="administration">
+            <en><![CDATA[Switch in a header bar]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.chip" context="administration">
+            <en><![CDATA[Corner chip (small button at the bottom right)]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition" context="administration">
+            <en><![CDATA[Address in the content]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.desc" context="administration">
+            <en><![CDATA[Shows Google Place, street, ZIP code and city in the column next to the map, above or below the brick content. Only for the side-by-side templates.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.none" context="administration">
+            <en><![CDATA[Do not show]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.above" context="administration">
+            <en><![CDATA[Above the content]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.below" context="administration">
+            <en><![CDATA[Below the content]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition" context="administration">
+            <en><![CDATA[Content position]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.desc" context="administration">
+            <en><![CDATA[Vertical alignment of the address and content in the column next to the map. Only for the side-by-side templates.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.top" context="administration">
+            <en><![CDATA[Top]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.center" context="administration">
+            <en><![CDATA[Centred]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.bottom" context="administration">
+            <en><![CDATA[Bottom]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment" context="administration">
+            <en><![CDATA[Content alignment]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.desc" context="administration">
+            <en><![CDATA[Horizontal alignment in the column next to the map. The automatically shown address is aligned as well, as one block. An alignment set in the editor takes precedence. Only for the side-by-side templates.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.left" context="administration">
+            <en><![CDATA[Left]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.center" context="administration">
+            <en><![CDATA[Centred]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.right" context="administration">
+            <en><![CDATA[Right]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.mapMinHeight" context="administration">
+            <en><![CDATA[Minimum map height]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.mapMinHeight.desc" context="administration">
+            <en><![CDATA[CSS value with a unit, e.g. 300px, 25rem or 40vh. A number without a unit counts as pixels. Leave empty for 300px.]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.preview" context="administration">
+            <en><![CDATA[Preview]]></en>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.previewError" context="administration">
+            <en><![CDATA[The preview could not be loaded.]]></en>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.template" context="administration">
             <en><![CDATA[Template]]></en>

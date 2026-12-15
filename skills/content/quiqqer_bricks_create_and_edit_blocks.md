@@ -37,8 +37,15 @@ settings, and custom CSS (for example through the bricks MCP tools).
 ## Google Maps and cookie consent
 
 For **Simple Google Maps** (`\QUI\Bricks\Controls\SimpleGoogleMaps`), see the
-[Google Maps guide](../../docs/google-maps.md) for editor steps and loading behaviour.
+[Google Maps guide](../../docs/google-maps.md) for layouts, placeholder views, setting names,
+editor steps and loading behaviour.
 
+- Use the brick's own settings before custom CSS or extra markup. They cover map and content side
+  by side (`template`), the address in the content column (`addressPosition`), alignment of that
+  column (`contentPosition`, `contentAlignment`), the map height (`mapMinHeight`) and the
+  placeholder before consent (`consentLayout`, `consentPreview`).
+- Keep the address in `place`, `street`, `zip` and `city`. With a side-by-side template, show it
+  through `addressPosition` instead of repeating it in the content.
 - Check the brick's project, language and any page overrides. Preserve `api`, `preventLoadMap`
   and `cookieRef` when editing the address, zoom or layout. Keep API keys out of reports.
 - For click-to-load, set `preventLoadMap` to `true` and leave `cookieRef` empty. Setting

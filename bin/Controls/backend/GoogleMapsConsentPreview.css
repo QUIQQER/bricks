@@ -1,0 +1,34 @@
+/* Live preview of the Google Maps placeholder below the "Placeholder view" select */
+/* aligned with the field column like .field-container-item-desc (200px label + 10px) */
+.quiqqer-bricks-googleMapsConsentPreview {
+    box-sizing: border-box;
+    clear: both;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem 10px 0.75rem 210px;
+    width: 100%;
+}
+
+.quiqqer-bricks-googleMapsConsentPreview__caption {
+    font-size: 0.875em;
+    opacity: 0.75;
+}
+
+.quiqqer-bricks-googleMapsConsentPreview__frame {
+    --quiqqer-bricks-controls-simpleGoogleMaps-minHeight: 22rem;
+    min-height: 22rem;
+}
+
+.quiqqer-bricks-googleMapsConsentPreview__frame[aria-busy="true"] {
+    opacity: 0.6;
+}
+
+/* the backend has no frontend button styles; a neutral outline is enough for the preview */
+.quiqqer-bricks-googleMapsConsentPreview__frame .btn {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    color: inherit;
+    font: inherit;
+    padding: 0.4rem 0.9rem;
+}

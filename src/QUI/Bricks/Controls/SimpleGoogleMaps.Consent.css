@@ -1,0 +1,381 @@
+/*
+ * Placeholder shown until Google Maps is loaded.
+ * Design tokens come from the template; the fallbacks keep the placeholder usable in templates without them.
+ * System colours (Canvas, CanvasText) follow light and dark mode as well.
+ */
+.quiqqer-bricks-controls-simpleGoogleMaps {
+    --_consentSurface: var(--qui-colors-surface-card, Canvas);
+    --_consentSurfaceSubtle: var(--qui-colors-surface-subtle, color-mix(in srgb, CanvasText 4%, Canvas));
+    --_consentBorder: var(--qui-border-color, color-mix(in srgb, CanvasText 15%, Canvas));
+    --_consentText: var(--qui-colors-text, CanvasText);
+    --_consentTextMuted: var(--qui-colors-text-muted, GrayText);
+    --_consentAccent: var(--qui-colors-primary, currentColor);
+    --_consentFocus: var(--qui-colors-focus-ring, currentColor);
+    /* the map area (placeholder and loaded map) and the boxes on top of it are cards */
+    --_cardRadius: var(--qui-radius-card, 1rem);
+    --_cardShadow: var(--qui-shadow-card, 0 4px 16px rgb(0 0 0 / 0.1));
+    --_consentGap: var(--qui-spacer, 1rem);
+    --_consentGapSmall: var(--qui-spacing-sm, 0.5rem);
+    --_consentFontNotice: var(--qui-fs-xs, 0.75rem);
+    --_consentFontSmall: var(--qui-fs-sm, 0.875rem);
+    --_consentFontLarge: var(--qui-fs-lg, 1.25rem);
+
+    /* map preview, derived from surface, text and status colours so it follows the theme */
+    --_mapSurface: var(--qui-colors-surface, Canvas);
+    --_mapInk: var(--qui-colors-text, CanvasText);
+    --_mapLand: color-mix(in srgb, var(--_mapInk) 5%, var(--_mapSurface));
+    --_mapBlock: color-mix(in srgb, var(--_mapInk) 10%, var(--_mapSurface));
+    --_mapCasing: color-mix(in srgb, var(--_mapInk) 16%, var(--_mapSurface));
+    --_mapPark: color-mix(in srgb, var(--qui-colors-success, var(--_mapInk)) 28%, var(--_mapSurface));
+    --_mapWater: color-mix(in srgb, var(--qui-colors-info, var(--_mapInk)) 45%, var(--_mapSurface));
+    --_mapMain: color-mix(in srgb, var(--qui-colors-warning, var(--_mapInk)) 60%, var(--_mapSurface));
+    --_mapMainCasing: color-mix(in srgb, var(--_mapMain) 80%, var(--_mapInk));
+    --_mapLandmark: color-mix(in srgb, var(--_mapInk) 20%, var(--_mapSurface));
+    --_mapRail: var(--_consentTextMuted);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps .simpleGoogleMap {
+    border-radius: var(--_cardRadius);
+    overflow: hidden;
+}
+
+/* in the normal flow, so the content can make the map taller than its minimum height */
+.quiqqer-bricks-controls-simpleGoogleMaps__consent {
+    border-radius: inherit;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__stage {
+    display: grid;
+    flex: 1;
+    overflow: hidden;
+    padding: var(--_consentGap);
+    place-items: center;
+    position: relative;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__card,
+.quiqqer-bricks-controls-simpleGoogleMaps__bar,
+.quiqqer-bricks-controls-simpleGoogleMaps__address,
+.quiqqer-bricks-controls-simpleGoogleMaps__message {
+    background: var(--_consentSurface);
+    color: var(--_consentText);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__card p,
+.quiqqer-bricks-controls-simpleGoogleMaps__bar p,
+.quiqqer-bricks-controls-simpleGoogleMaps__marker p,
+.quiqqer-bricks-controls-simpleGoogleMaps__message p {
+    margin: 0;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__pin {
+    fill: var(--_consentAccent);
+    flex: none;
+}
+
+/* map preview */
+.quiqqer-bricks-controls-simpleGoogleMaps__preview {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--blur .quiqqer-bricks-controls-simpleGoogleMaps__preview {
+    filter: blur(6px) saturate(0.85);
+    transform: scale(1.08);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--gray .quiqqer-bricks-controls-simpleGoogleMaps__preview {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapLand {
+    fill: var(--_mapLand);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapBlock {
+    fill: var(--_mapBlock);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapPark {
+    fill: var(--_mapPark);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapPath {
+    stroke: var(--_mapLand);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapLake {
+    fill: var(--_mapWater);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapWater {
+    stroke: var(--_mapWater);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapPlaza {
+    fill: var(--_mapSurface);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapRoad {
+    stroke: var(--_mapSurface);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapCasing {
+    stroke: var(--_mapCasing);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapMainCasing {
+    stroke: var(--_mapMainCasing);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapMain {
+    stroke: var(--_mapMain);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapRail {
+    stroke: var(--_mapRail);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapLandmark {
+    fill: var(--_mapLandmark);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__mapStation {
+    fill: var(--_mapSurface);
+    stroke: var(--_mapRail);
+}
+
+/* glass card */
+.quiqqer-bricks-controls-simpleGoogleMaps__card {
+    backdrop-filter: blur(6px);
+    background: color-mix(in srgb, var(--_consentSurface) 88%, transparent);
+    border-radius: var(--_cardRadius);
+    box-shadow: var(--_cardShadow);
+    display: grid;
+    gap: var(--_consentGapSmall);
+    justify-items: center;
+    max-width: 26rem;
+    padding: calc(var(--_consentGap) * 1.5);
+    position: relative;
+    text-align: center;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__card .quiqqer-bricks-controls-simpleGoogleMaps__pin {
+    height: 2.5rem;
+    width: 2rem;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__cardTitle {
+    font-size: var(--_consentFontLarge);
+    font-weight: 600;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__notice {
+    color: var(--_consentTextMuted);
+    display: block;
+    font-size: var(--_consentFontNotice);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--address,
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--switch {
+    --_consentFontNotice: var(--_consentFontSmall);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__card .quiqqer-bricks-controls-simpleGoogleMaps__cardText {
+    margin-bottom: var(--_consentGapSmall);
+}
+
+/* address on the preview: pin and address in the free space, the bar below */
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--address .quiqqer-bricks-controls-simpleGoogleMaps__stage {
+    gap: var(--_consentGap);
+    grid-template-rows: 1fr auto;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__marker {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--_consentGapSmall);
+    max-width: 100%;
+    position: relative;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__address {
+    border-radius: var(--_cardRadius);
+    box-shadow: var(--_cardShadow);
+    font-weight: 600;
+    padding: var(--_consentGapSmall) var(--_consentGap);
+    text-align: center;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__marker .quiqqer-bricks-controls-simpleGoogleMaps__pin {
+    height: 2.75rem;
+    width: 2.25rem;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__bar {
+    align-items: center;
+    border-radius: var(--_cardRadius);
+    box-shadow: var(--_cardShadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_consentGapSmall) var(--_consentGap);
+    justify-content: space-between;
+    justify-self: stretch;
+    padding: var(--_consentGapSmall) var(--_consentGapSmall) var(--_consentGapSmall) var(--_consentGap);
+    position: relative;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__barText {
+    font-size: var(--_consentFontSmall);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__barText strong {
+    color: var(--_consentText);
+}
+
+/* switch in a header bar; the whole placeholder disappears once the map loads */
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--switch {
+    border: 1px solid var(--_consentBorder);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switchBar {
+    align-items: center;
+    background: var(--_consentSurfaceSubtle);
+    border-bottom: 1px solid var(--_consentBorder);
+    color: var(--_consentText);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_consentGapSmall) var(--_consentGap);
+    justify-content: space-between;
+    padding: var(--_consentGapSmall) var(--_consentGap);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switchTitle {
+    color: var(--_consentTextMuted);
+    font-size: var(--_consentFontSmall);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switch {
+    align-items: center;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-weight: 600;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    text-align: start;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switch:focus-visible {
+    outline: 2px solid var(--_consentFocus);
+    outline-offset: 2px;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switchTrack {
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    flex: none;
+    height: 1.5rem;
+    position: relative;
+    width: 2.75rem;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switchTrack::after {
+    background: currentColor;
+    border-radius: 50%;
+    content: '';
+    height: 1rem;
+    left: 0.125rem;
+    position: absolute;
+    top: 0.125rem;
+    transition: transform 0.2s ease;
+    width: 1rem;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__switch[aria-checked="true"] .quiqqer-bricks-controls-simpleGoogleMaps__switchTrack::after {
+    transform: translateX(1.25rem);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__message {
+    border-radius: var(--_cardRadius);
+    box-shadow: var(--_cardShadow);
+    max-width: 26rem;
+    padding: var(--_consentGap) calc(var(--_consentGap) * 1.25);
+    position: relative;
+    text-align: center;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__messageText strong {
+    color: var(--_consentText);
+    display: block;
+}
+
+/*
+ * corner chip: the preview keeps almost the whole area. A custom button instead of .btn,
+ * because it carries an icon and a two-line text with the Google hint.
+ */
+.quiqqer-bricks-controls-simpleGoogleMaps__consent--chip .quiqqer-bricks-controls-simpleGoogleMaps__stage {
+    place-items: end;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__chip {
+    align-items: center;
+    background: var(--_consentSurface);
+    border: 0;
+    border-radius: var(--_cardRadius);
+    box-shadow: var(--_cardShadow);
+    color: var(--_consentText);
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    gap: 0.75rem;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: var(--_consentGapSmall) var(--_consentGap) var(--_consentGapSmall) calc(var(--_consentGap) * 0.75);
+    position: relative;
+    text-align: start;
+    transition: transform 0.15s ease;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__chip:hover {
+    transform: translateY(-2px);
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__chip:focus-visible {
+    outline: 2px solid var(--_consentFocus);
+    outline-offset: 2px;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__chip .quiqqer-bricks-controls-simpleGoogleMaps__pin {
+    height: 1.75rem;
+    width: 1.375rem;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__chipText {
+    display: grid;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__chipTitle {
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiqqer-bricks-controls-simpleGoogleMaps__switchTrack::after,
+    .quiqqer-bricks-controls-simpleGoogleMaps__chip {
+        transition: none;
+    }
+}

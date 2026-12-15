@@ -1,0 +1,90 @@
+{* Placeholder until the map is loaded. JavaScript sets the button label and hides it once the map loads. *}
+<div class="quiqqer-bricks-controls-simpleGoogleMaps__consent quiqqer-bricks-controls-simpleGoogleMaps__consent--{$consentLayout} quiqqer-bricks-controls-simpleGoogleMaps__consent--{$consentPreview}"
+     data-name="consent">
+    {if $consentLayout === 'switch'}
+    <div class="quiqqer-bricks-controls-simpleGoogleMaps__switchBar">
+        <span class="quiqqer-bricks-controls-simpleGoogleMaps__switchTitle">
+            {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.consentTitle"}
+        </span>
+        <button type="button" role="switch" aria-checked="false"
+                class="quiqqer-bricks-controls-simpleGoogleMaps__switch"
+                data-name="consentButton">
+            <span class="quiqqer-bricks-controls-simpleGoogleMaps__switchTrack" aria-hidden="true"></span>
+            <span data-name="consentLabel">
+                {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.buttonShow"}
+            </span>
+        </button>
+    </div>
+    {/if}
+
+    <div class="quiqqer-bricks-controls-simpleGoogleMaps__stage">
+        {$previewHtml}
+
+        {if $consentLayout === 'glass'}
+        <div class="quiqqer-bricks-controls-simpleGoogleMaps__card">
+            <svg class="quiqqer-bricks-controls-simpleGoogleMaps__pin" viewBox="0 0 24 30"
+                 aria-hidden="true" focusable="false">
+                <path d="M12 0a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 0zm0 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+            </svg>
+            <p class="quiqqer-bricks-controls-simpleGoogleMaps__cardTitle">
+                {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.consentTitle"}
+            </p>
+            <p class="quiqqer-bricks-controls-simpleGoogleMaps__cardText quiqqer-bricks-controls-simpleGoogleMaps__notice">
+                {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.consentText"}
+            </p>
+            <button type="button" class="btn btn-primary" data-name="consentButton">
+                <span data-name="consentLabel">
+                    {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.buttonShow"}
+                </span>
+            </button>
+        </div>
+        {elseif $consentLayout === 'address'}
+        {if $address}
+        <div class="quiqqer-bricks-controls-simpleGoogleMaps__marker">
+            <p class="quiqqer-bricks-controls-simpleGoogleMaps__address">{$address|escape:'html'}</p>
+            <svg class="quiqqer-bricks-controls-simpleGoogleMaps__pin" viewBox="0 0 24 30"
+                 aria-hidden="true" focusable="false">
+                <path d="M12 0a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 0zm0 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+            </svg>
+        </div>
+        {/if}
+        <div class="quiqqer-bricks-controls-simpleGoogleMaps__bar">
+            <p class="quiqqer-bricks-controls-simpleGoogleMaps__barText">
+                <strong>{locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.addressTitle"}</strong>
+                <span class="quiqqer-bricks-controls-simpleGoogleMaps__notice">
+                    {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.consentText"}
+                </span>
+            </p>
+            <button type="button" class="btn btn-primary" data-name="consentButton">
+                <span data-name="consentLabel">
+                    {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.buttonShow"}
+                </span>
+            </button>
+        </div>
+        {elseif $consentLayout === 'chip'}
+        <button type="button" class="quiqqer-bricks-controls-simpleGoogleMaps__chip" data-name="consentButton">
+            <svg class="quiqqer-bricks-controls-simpleGoogleMaps__pin" viewBox="0 0 24 30"
+                 aria-hidden="true" focusable="false">
+                <path d="M12 0a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 0zm0 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+            </svg>
+            <span class="quiqqer-bricks-controls-simpleGoogleMaps__chipText">
+                <span class="quiqqer-bricks-controls-simpleGoogleMaps__chipTitle" data-name="consentLabel">
+                    {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.buttonShow"}
+                </span>
+                <span class="quiqqer-bricks-controls-simpleGoogleMaps__chipHint quiqqer-bricks-controls-simpleGoogleMaps__notice">
+                    {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.consentText"}
+                </span>
+            </span>
+        </button>
+        {else}
+        <div class="quiqqer-bricks-controls-simpleGoogleMaps__message">
+            <p class="quiqqer-bricks-controls-simpleGoogleMaps__messageText">
+                <strong>{locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.switchOffTitle"}</strong>
+                <span class="quiqqer-bricks-controls-simpleGoogleMaps__notice">
+                    {locale group="quiqqer/bricks" value="brick.control.simplegooglemaps.frontend.consentText"}
+                </span>
+            </p>
+        </div>
+        {/if}
+    </div>
+</div>

@@ -1334,7 +1334,8 @@
             </description>
 
             <settings>
-                <setting name="preventLoadMap" type="checkbox">
+                <setting name="preventLoadMap" type="checkbox"
+                         data-qui="package/quiqqer/core/bin/QUI/controls/settings/Dependency">
                     <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.preventLoadMap"/>
                     <description>
                         <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.preventLoadMap.desc"/>
@@ -1349,7 +1350,47 @@
                     </description>
                 </setting>
 
-                <setting name="template" type="select">
+                <setting name="consentPreview" type="select"
+                         data-dependency="preventLoadMap"
+                         data-dependency-options="1">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentPreview"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentPreview.desc"/>
+                    </description>
+                    <option value="blur">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentPreview.blur"/>
+                    </option>
+                    <option value="gray">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentPreview.gray"/>
+                    </option>
+                    <defaultValue>blur</defaultValue>
+                </setting>
+
+                <setting name="consentLayout" type="select"
+                         data-qui="package/quiqqer/bricks/bin/Controls/backend/GoogleMapsConsentPreview"
+                         data-dependency="preventLoadMap"
+                         data-dependency-options="1">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentLayout"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentLayout.desc"/>
+                    </description>
+                    <option value="glass">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentLayout.glass"/>
+                    </option>
+                    <option value="address">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentLayout.address"/>
+                    </option>
+                    <option value="switch">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentLayout.switch"/>
+                    </option>
+                    <option value="chip">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.consentLayout.chip"/>
+                    </option>
+                    <defaultValue>glass</defaultValue>
+                </setting>
+
+                <setting name="template" type="select"
+                         data-qui="package/quiqqer/core/bin/QUI/controls/settings/Dependency">
                     <locale group="quiqqer/bricks"
                             var="brick.control.simplegooglemaps.settings.template"/>
 
@@ -1365,6 +1406,69 @@
                         <locale group="quiqqer/bricks"
                                 var="brick.control.simplegooglemaps.settings.template.nextToEachOther.right"/>
                     </option>
+                </setting>
+
+                <setting name="addressPosition" type="select"
+                         data-dependency="template"
+                         data-dependency-options="nextToEachOther,nextToEachOther.right">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.addressPosition"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.addressPosition.desc"/>
+                    </description>
+                    <option value="">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.addressPosition.none"/>
+                    </option>
+                    <option value="above">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.addressPosition.above"/>
+                    </option>
+                    <option value="below">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.addressPosition.below"/>
+                    </option>
+                </setting>
+
+                <setting name="contentPosition" type="select"
+                         data-dependency="template"
+                         data-dependency-options="nextToEachOther,nextToEachOther.right">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentPosition"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentPosition.desc"/>
+                    </description>
+                    <option value="top">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentPosition.top"/>
+                    </option>
+                    <option value="center">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentPosition.center"/>
+                    </option>
+                    <option value="bottom">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentPosition.bottom"/>
+                    </option>
+                    <defaultValue>center</defaultValue>
+                </setting>
+
+                <setting name="contentAlignment" type="select"
+                         data-dependency="template"
+                         data-dependency-options="nextToEachOther,nextToEachOther.right">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentAlignment"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentAlignment.desc"/>
+                    </description>
+                    <option value="left">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentAlignment.left"/>
+                    </option>
+                    <option value="center">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentAlignment.center"/>
+                    </option>
+                    <option value="right">
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.contentAlignment.right"/>
+                    </option>
+                    <defaultValue>left</defaultValue>
+                </setting>
+
+                <setting name="mapMinHeight">
+                    <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.mapMinHeight"/>
+                    <description>
+                        <locale group="quiqqer/bricks" var="brick.control.simplegooglemaps.settings.mapMinHeight.desc"/>
+                    </description>
                 </setting>
 
                 <setting name="place">
