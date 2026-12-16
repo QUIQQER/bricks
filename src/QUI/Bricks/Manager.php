@@ -226,6 +226,12 @@ class Manager
             $insertData['e_user'] = $SessionUser->getUUID();
         }
 
+        $initialSettings = $Brick->getInitialSettings();
+
+        if ($initialSettings !== []) {
+            $insertData['settings'] = json_encode($initialSettings, JSON_THROW_ON_ERROR);
+        }
+
         $Connection = QUI::getDataBaseConnection();
         $Connection->insert(
             QUI\Utils\Doctrine::quoteIdentifier($this->getTable()),
@@ -800,7 +806,7 @@ class Manager
      */
     public function getAvailableBrickSettingsByBrickType(string $brickType): array
     {
-        $cache = 'quiqqer/bricks/brickType/' . md5($brickType);
+        $cache = 'quiqqer/bricks/brickType/v2/' . md5($brickType);
 
         try {
             return QUI\Cache\Manager::get($cache);
@@ -972,7 +978,7 @@ class Manager
             }
         }
 
-        return [
+        $setting = [
             'name' => method_exists($Setting, 'getAttribute') ? $Setting->getAttribute('name') : '',
             'text' => $Setting instanceof DOMNode
                 ? QUI\Utils\DOM::getTextFromNode($Setting, false)
@@ -986,6 +992,17 @@ class Manager
             'data-attributes' => $dataAttributes,
             'source' => 'settings'
         ];
+
+        if ($Setting instanceof DOMElement) {
+            foreach ($Setting->childNodes as $Child) {
+                if ($Child instanceof DOMElement && $Child->tagName === 'defaultValue') {
+                    $setting['defaultValue'] = trim($Child->textContent);
+                    break;
+                }
+            }
+        }
+
+        return $setting;
     }
 
     /**

@@ -60,6 +60,9 @@ class Brick extends QUI\QDOM
      */
     protected array $settings = [];
 
+    /** @var array<string, true> Settings with an XML default to persist on creation. */
+    private array $initialSettingNames = [];
+
     /**
      * Fields can be overwritten by another user
      *
@@ -158,9 +161,14 @@ class Brick extends QUI\QDOM
         $Control = $this->getControl();
         $Manager = Manager::init();
 
-        $availableSettings = $Manager?->getAvailableBrickSettingsByBrickType(
-            (string)$this->getAttribute('type')
-        ) ?? [];
+        $type = (string)$this->getAttribute('type');
+
+        // API callers may omit the leading slash used in bricks.xml.
+        if (!$this->id && str_contains($type, '\\') && !str_starts_with($type, '\\')) {
+            $type = '\\' . $type;
+        }
+
+        $availableSettings = $Manager?->getAvailableBrickSettingsByBrickType($type) ?? [];
 
         foreach ($availableSettings as $entry) {
             $this->settings[$entry['name']] = false;
@@ -184,6 +192,16 @@ class Brick extends QUI\QDOM
             foreach ($this->settings as $key => $value) {
                 if (isset($controlSettings[$key])) {
                     $this->settings[$key] = $controlSettings[$key];
+                }
+            }
+        }
+
+        // XML defaults seed new bricks only. Missing settings on existing bricks keep the PHP fallback.
+        if (!$this->id) {
+            foreach ($availableSettings as $entry) {
+                if (isset($entry['defaultValue'])) {
+                    $this->initialSettingNames[$entry['name']] = true;
+                    $this->settings[$entry['name']] = $entry['defaultValue'];
                 }
             }
         }
@@ -890,6 +908,12 @@ class Brick extends QUI\QDOM
         }
 
         return $Control;
+    }
+
+    /** @return array<string, mixed> */
+    public function getInitialSettings(): array
+    {
+        return array_intersect_key($this->settings, $this->initialSettingNames);
     }
 
     /**

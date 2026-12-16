@@ -2,9 +2,15 @@
 
 namespace QUITests\Bricks;
 
+use Doctrine\DBAL\DriverManager;
 use DOMDocument;
 use PHPUnit\Framework\TestCase;
+use QUI;
+use QUI\Bricks\Brick;
 use QUI\Bricks\Manager;
+use QUI\Projects\Project;
+use QUITests\Bricks\Fixtures\DefaultsControl;
+use ReflectionProperty;
 
 class ManagerTest extends TestCase
 {
@@ -128,6 +134,106 @@ XML
         $this->assertSame('small', $result['options'][0]['value']);
     }
 
+    public function testXmlDefaultsArePersistedOnlyWhenCreatingABrick(): void
+    {
+        require_once dirname(__DIR__, 2) . '/fixtures/DefaultsControl.php';
+
+        $type = '\\' . DefaultsControl::class;
+        $xmlFile = $this->tmpDir . '/bricks.xml';
+        file_put_contents($xmlFile, <<<XML
+<quiqqer>
+    <bricks>
+        <brick control="{$type}">
+            <settings>
+                <setting name="layout" type="text"><defaultValue>wide</defaultValue></setting>
+                <setting name="visible" type="checkbox"><defaultValue>0</defaultValue></setting>
+                <setting name="caption" type="text"><defaultValue/></setting>
+                <setting name="spacing" type="text"/>
+            </settings>
+        </brick>
+    </bricks>
+</quiqqer>
+XML);
+
+        $Database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $table = QUI\Utils\Doctrine::quoteIdentifier(Manager::getTable());
+        $Database->executeStatement(
+            "CREATE TABLE $table (id INTEGER PRIMARY KEY, project TEXT, lang TEXT, title TEXT,
+                description TEXT, type TEXT, active INTEGER, settings TEXT)"
+        );
+        $Project = $this->createStub(Project::class);
+        $Project->method('getName')->willReturn('brick_test');
+        $Project->method('getLang')->willReturn('de');
+        $Manager = $this->managerForXml($xmlFile);
+        $connection = new ReflectionProperty(QUI::class, 'QueryBuilder');
+        $previousConnection = $connection->getValue();
+        $rewrite = new ReflectionProperty(QUI::class, 'Rewrite');
+        $previousRewrite = $rewrite->getValue();
+        $previousManager = Manager::$BrickManager;
+        $settingsCache = QUI\Cache\Manager::getStash('quiqqer/bricks/brickType/v2/' . md5($type));
+
+        try {
+            $settingsCache->clear();
+            $rewrite->setValue(null, $this->createStub(QUI\Rewrite::class));
+            $connection->setValue(null, $Database);
+            Manager::$BrickManager = $Manager;
+            $create = static fn(Brick $new): int => QUI::getUsers()->withSessionUser(
+                QUI::getUsers()->getSystemUser(),
+                static fn() => $Manager->createBrickForProject($Project, $new)
+            );
+
+            $id = $create(new Brick(['type' => $type, 'title' => 'New brick']));
+            $reloaded = $Manager->getBrickById($id);
+            self::assertSame('wide', $reloaded->getSetting('layout'));
+            self::assertSame('0', $reloaded->getSetting('visible'));
+            self::assertSame('', $reloaded->getSetting('caption'));
+            self::assertSame('normal', $reloaded->getSetting('spacing'));
+
+            // A PHP fallback must remain free to change for settings without an XML default.
+            $stored = $Database->fetchOne("SELECT settings FROM $table WHERE id = ?", [$id]);
+            $settings = json_decode($stored, true, 512, JSON_THROW_ON_ERROR);
+            self::assertArrayNotHasKey('spacing', $settings);
+
+            $custom = new Brick(['type' => $type, 'title' => 'Custom brick', 'settings' => ['layout' => '']]);
+            $custom->setSetting('caption', 'Custom');
+            $customId = $create($custom);
+            $reloaded = $Manager->getBrickById($customId);
+            self::assertSame('', $reloaded->getSetting('layout'));
+            self::assertSame('Custom', $reloaded->getSetting('caption'));
+
+            $Database->insert($table, ['type' => $type, 'settings' => '{"caption":"Saved"}']);
+            $existing = $Manager->getBrickById((int)$Database->lastInsertId());
+            self::assertSame('compact', $existing->getSetting('layout'));
+            self::assertSame('Saved', $existing->getSetting('caption'));
+        } finally {
+            Manager::$BrickManager = $previousManager;
+            $connection->setValue(null, $previousConnection);
+            $rewrite->setValue(null, $previousRewrite);
+            $Database->close();
+            $settingsCache->clear();
+        }
+    }
+
+    private function managerForXml(string $xmlFile): Manager
+    {
+        return new class ($xmlFile) extends Manager {
+            public function __construct(private readonly string $xmlFile)
+            {
+                parent::__construct(true);
+            }
+
+            public function getAvailableBricks(): array
+            {
+                return [];
+            }
+
+            protected function getBricksXMLFiles(): array
+            {
+                return [$this->xmlFile];
+            }
+        };
+    }
+
     public function testParseWindowSettingToBrickArray(): void
     {
         $doc = new DOMDocument();
@@ -205,18 +311,7 @@ XML
 </quiqqer>
 XML);
 
-        $Manager = new class ($xmlFile) extends Manager {
-            public function __construct(private readonly string $xmlFile)
-            {
-                parent::__construct(true);
-            }
-
-            protected function getBricksXMLFiles(): array
-            {
-                return [$this->xmlFile];
-            }
-        };
-
+        $Manager = $this->managerForXml($xmlFile);
         $result = $Manager->getAvailableBrickSettingsByBrickType($brickType);
         $names = array_column($result, 'name');
         $entries = array_values(array_filter($result, static function (array $setting) {
