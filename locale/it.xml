@@ -782,11 +782,41 @@
         <locale name="pdfPreview.viewer.slider" context="frontend">
             <it><![CDATA[Scegli pagina]]></it>
         </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.missing" context="administration">
+            <it><![CDATA[Per collegare una voce è necessario il modulo GDPR opzionale.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.update" context="administration">
+            <it><![CDATA[Aggiorna il modulo GDPR per selezionare una voce.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.denied" context="administration">
+            <it><![CDATA[Non hai i permessi per gestire i cookie.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.disabled" context="administration">
+            <it><![CDATA[Il banner dei cookie è disattivato per questo progetto. La mappa si carica solo al clic.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.cookie.error" context="administration">
+            <it><![CDATA[Impossibile caricare i cookie.]]></it>
+        </locale>
         <locale name="pdfPreview.viewer.pages" context="frontend">
             <it><![CDATA[Pagine [from]–[to] di [total]]]></it>
         </locale>
     </groups>
     <groups name="quiqqer/bricks" datatype="php">
+        <locale name="brick.control.simplegooglemaps.cookiePurpose">
+            <it><![CDATA[Mostra una mappa interattiva di Google Maps.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.consentTitle">
+            <it><![CDATA[Mappa di Google Maps]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.consentText">
+            <it><![CDATA[Il caricamento trasmette a Google dati come l'indirizzo IP.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.addressTitle">
+            <it><![CDATA[Mappa interattiva]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.switchOffTitle">
+            <it><![CDATA[La mappa è disattivata]]></it>
+        </locale>
         <locale name="Provider.Rest.title">
             <it><![CDATA[API REST dei blocchi QUIQQER]]></it>
         </locale>
@@ -1791,7 +1821,100 @@
             <it><![CDATA[Disattiva caricamento automatico]]></it>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.preventLoadMap.desc" context="administration">
-            <it><![CDATA[L’utente deve autorizzare il caricamento della mappa Google facendo clic su un pulsante. Se ha già accettato i cookie necessari ed è installato il modulo «QUIQQER - GDPR» (<code>quiqqer/gdpr</code>), la mappa si carica automaticamente senza richiedere nuovamente il consenso.]]></it>
+            <it><![CDATA[Se questa opzione è disattivata, la mappa si carica senza chiedere conferma. Se è attivata, si applica la categoria del cookie selezionato. Le mappe necessarie si caricano subito. Senza una voce collegata è necessario un clic.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie" context="administration">
+            <it><![CDATA[Voce cookie]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.cookie.desc" context="administration">
+            <it><![CDATA[Scegli o crea una voce per questo progetto e questa lingua. La conferma salva subito la voce nel modulo GDPR. Salva il blocco per collegare la voce.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview" context="administration">
+            <it><![CDATA[Anteprima della mappa]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview.desc" context="administration">
+            <it><![CDATA[Immagine dietro il segnaposto finché la mappa non è caricata. È una mappa disegnata senza etichette inclusa nel pacchetto; da Google non viene caricato nulla.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview.blur" context="administration">
+            <it><![CDATA[Sfocata]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentPreview.gray" context="administration">
+            <it><![CDATA[Grigia]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout" context="administration">
+            <it><![CDATA[Visualizzazione del segnaposto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.desc" context="administration">
+            <it><![CDATA[Scheda in vetro: avviso e pulsante su una scheda fluttuante. Indirizzo: segnaposto con l'indirizzo (via, CAP, città) e pulsante in una barra in basso. Interruttore: barra superiore con interruttore che scompare dopo il caricamento. Chip nell'angolo: piccolo pulsante in basso a destra che lascia l'anteprima quasi libera; adatto a colonne strette.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.glass" context="administration">
+            <it><![CDATA[Scheda in vetro (avviso su una scheda fluttuante)]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.address" context="administration">
+            <it><![CDATA[Indirizzo sull'anteprima (segnaposto con indirizzo)]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.switch" context="administration">
+            <it><![CDATA[Interruttore in una barra superiore]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.chip" context="administration">
+            <it><![CDATA[Chip nell'angolo (piccolo pulsante in basso a destra)]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition" context="administration">
+            <it><![CDATA[Indirizzo nel contenuto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.desc" context="administration">
+            <it><![CDATA[Mostra il luogo Google, la via, il CAP e la città nella colonna accanto alla mappa, sopra o sotto il contenuto del blocco. Solo per i template affiancati.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.none" context="administration">
+            <it><![CDATA[Non mostrare]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.above" context="administration">
+            <it><![CDATA[Sopra il contenuto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.addressPosition.below" context="administration">
+            <it><![CDATA[Sotto il contenuto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition" context="administration">
+            <it><![CDATA[Posizione del contenuto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.desc" context="administration">
+            <it><![CDATA[Allineamento verticale dell'indirizzo e del contenuto nella colonna accanto alla mappa. Solo per i template affiancati.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.top" context="administration">
+            <it><![CDATA[In alto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.center" context="administration">
+            <it><![CDATA[Centrato]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentPosition.bottom" context="administration">
+            <it><![CDATA[In basso]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment" context="administration">
+            <it><![CDATA[Allineamento del contenuto]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.desc" context="administration">
+            <it><![CDATA[Allineamento orizzontale nella colonna accanto alla mappa. Anche l'indirizzo mostrato automaticamente viene allineato, come un unico blocco. Un allineamento impostato nell'editor ha la precedenza. Solo per i template affiancati.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.left" context="administration">
+            <it><![CDATA[A sinistra]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.center" context="administration">
+            <it><![CDATA[Centrato]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.contentAlignment.right" context="administration">
+            <it><![CDATA[A destra]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.mapMinHeight" context="administration">
+            <it><![CDATA[Altezza minima della mappa]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.mapMinHeight.desc" context="administration">
+            <it><![CDATA[Valore CSS con unità, ad es. 300px, 25rem o 40vh. Un numero senza unità vale come pixel. Lascia vuoto per 300px.]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.preview" context="administration">
+            <it><![CDATA[Anteprima]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.settings.consentLayout.previewError" context="administration">
+            <it><![CDATA[Impossibile caricare l'anteprima.]]></it>
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.template" context="administration">
             <it><![CDATA[Modello]]></it>
@@ -1828,6 +1951,15 @@
         </locale>
         <locale name="brick.control.simplegooglemaps.settings.api" context="administration">
             <it><![CDATA[Chiave API]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowStatistics" context="frontend">
+            <it><![CDATA[Consenti le statistiche e carica la mappa]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowMarketing" context="frontend">
+            <it><![CDATA[Consenti il marketing e carica la mappa]]></it>
+        </locale>
+        <locale name="brick.control.simplegooglemaps.frontend.allowPreferences" context="frontend">
+            <it><![CDATA[Consenti le preferenze e carica la mappa]]></it>
         </locale>
         <locale name="brick.control.simplegooglemaps.frontend.buttonShow" context="frontend">
             <it><![CDATA[Attiva Google Maps]]></it>

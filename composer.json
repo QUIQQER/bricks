@@ -36,6 +36,7 @@
         "quiqqer/bricks-rest": "*"
     },
     "suggest": {
+        "quiqqer/gdpr": "Link Google Maps to a manual cookie entry and its consent category.",
         "quiqqer/gallery": "Present your photos, products and pictures in elaborate and beautiful galleries.",
         "quiqqer/rest": "Manage bricks through the built-in REST API."
     },

@@ -135,8 +135,8 @@ custom backend editor only when the requirement needs them.
 ### PHP Control
 
 Set defaults before `parent::__construct($attributes)` so caller and saved setting values override them.
-Keep PHP defaults even when XML defines editor defaults: controls are also instantiated directly and old
-brick data may be incomplete.
+Keep PHP defaults for standalone controls and for bricks without a saved value. XML defaults apply only
+when a brick is created.
 
 ```php
 namespace Vendor\Package\Bricks;
@@ -284,9 +284,21 @@ default pattern rather than replacing the resolved private alias with a literal 
 </quiqqer>
 ```
 
-- Prefer `<defaultValue>` for new settings and keep it identical to the PHP default. Existing packages may
-  contain legacy `default="1"` or `selected="selected"` forms; do not copy them without a compatibility
-  reason.
+#### Defaults for new and existing bricks
+
+- On creation, an explicit setting takes precedence over `<defaultValue>`, which takes precedence over
+  the PHP control default. Use a direct child of `<setting>`. Its trimmed text is a string, including
+  `0` for an unchecked checkbox and an empty string for `<defaultValue/>`.
+- Bricks saves the resolved values of settings with `<defaultValue>` on creation. Omit the element to
+  rely on the PHP fallback without storing it at creation. Legacy `default="1"` and `selected="selected"`
+  attributes do not set a creation default.
+- Existing bricks use saved settings and fall back to PHP for missing values. Adding or changing
+  `<defaultValue>` leaves them unchanged. A later PHP change can still affect missing values.
+- XML and PHP can use the same value or intentionally differ. For example, a new gallery can start
+  with `<defaultValue>mediaFolder</defaultValue>` while older galleries keep their previous sorting.
+
+#### Registration guidelines
+
 - Omit `hasContent` or use `hasContent="1"` to expose the generic content editor. Use `hasContent="0"`
   only when editors must not receive that generic field; custom settings and custom tabs remain available.
 - Use localized titles, descriptions, setting labels, and option labels from `locale.xml`. Ensure the
@@ -510,7 +522,8 @@ needed for the task:
 
 - Confirm the PSR-4 namespace, class path, `bricks.xml` control name, and declared package dependencies.
 - Confirm the PHP control owns the convention-based root class and its owned markup uses pragmatic BEM names.
-- Confirm XML defaults, PHP defaults, JavaScript defaults, and CSS fallbacks describe the same behavior.
+- Test new bricks with and without XML defaults, explicit overrides and existing bricks with missing
+  settings. Check that JavaScript and CSS respect the resolved settings.
 - Confirm every top-level `<setting name>` and custom-tab `<input conf>` avoids reserved brick and control
   attribute names.
 - Confirm every locale exists and is available to PHP or JavaScript where required.
