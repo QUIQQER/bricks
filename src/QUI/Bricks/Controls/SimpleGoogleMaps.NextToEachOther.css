@@ -1,18 +1,93 @@
+/*
+ * map and content side by side; they wrap below each other once a column would get
+ * narrower than --_columnMinWidth. No breakpoint, so it also works in narrow layout columns.
+ */
 .simpleGoogleMap-nextToEachOther {
+    column-gap: var(--_columnGap);
     display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--_rowGap);
 }
 
 .simpleGoogleMap-nextToEachOther-mapContainer,
 .simpleGoogleMap-nextToEachOther-contentContainer {
-    width: 100%;
+    flex: 1 1 min(100%, var(--_columnMinWidth));
+    min-width: 0;
 }
 
+/*
+ * content column: same height as the map, content aligned top, centre or bottom.
+ * text-align is only inherited, so an alignment set in the editor wins.
+ */
 .simpleGoogleMap-nextToEachOther-contentContainer {
-    margin-left: 1em;
+    align-content: var(--_contentAlign);
+    background: var(--_contentBackground);
+    border-radius: var(--_contentRadius);
+    box-sizing: border-box;
+    display: grid;
+    padding: var(--_contentPadding);
+    text-align: var(--_contentJustify);
 }
 
+.simpleGoogleMap-nextToEachOther-contentContainer > :first-child {
+    margin-top: 0;
+}
+
+/* map on the right; when wrapped the map still comes first */
+.simpleGoogleMap-nextToEachOther-reverseContent {
+    flex-direction: row-reverse;
+}
+
+.simpleGoogleMap-nextToEachOther-contentContainer > :last-child,
 .simpleGoogleMap-nextToEachOther-contentContainer p:last-child {
     margin-bottom: 0;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps {
+    --_mapMinHeight: var(--quiqqer-bricks-controls-simpleGoogleMaps-minHeight, var(--_q-controlConf-mapMinHeight, 300px));
+    --_columnGap: var(--quiqqer-bricks-controls-simpleGoogleMaps-columnGap, var(--qui-spacing-2xl, clamp(1rem, 4cqi, 2.5rem)));
+    --_rowGap: var(--quiqqer-bricks-controls-simpleGoogleMaps-rowGap, var(--qui-spacing-xl, clamp(0.75rem, 2cqi, 1.5rem)));
+    --_columnMinWidth: var(--quiqqer-bricks-controls-simpleGoogleMaps-columnMinWidth, 20rem);
+    --_contentAlign: var(--quiqqer-bricks-controls-simpleGoogleMaps-contentAlign, var(--_q-controlConf-contentAlign, center));
+    --_contentJustify: var(--quiqqer-bricks-controls-simpleGoogleMaps-contentJustify, var(--_q-controlConf-contentJustify, start));
+    --_contentBackground: var(--quiqqer-bricks-controls-simpleGoogleMaps-contentBackground, var(--qui-colors-surface-subtle, color-mix(in srgb, CanvasText 4%, Canvas)));
+    --_contentPadding: var(--quiqqer-bricks-controls-simpleGoogleMaps-contentPadding, var(--qui-spacing-xl, clamp(1rem, 2cqi, 2rem)));
+    --_contentRadius: var(--quiqqer-bricks-controls-simpleGoogleMaps-contentRadius, var(--qui-radius-card, 1rem));
+    --_addressAccent: var(--qui-colors-primary, currentColor);
+    --_addressGap: var(--qui-spacing-sm, 0.5rem);
+}
+
+/* address from the brick fields above or below the content; aligned as a block, its lines stay together */
+.quiqqer-bricks-controls-simpleGoogleMaps__contentAddress {
+    display: flex;
+    font-style: normal;
+    gap: var(--_addressGap);
+    justify-self: var(--_contentJustify);
+    margin: 0;
+    text-align: start;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__contentAddress--above {
+    margin-bottom: 1em;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__contentAddress--below {
+    margin-top: 1em;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__contentAddressPin {
+    fill: var(--_addressAccent);
+    flex: none;
+    height: 1.5em;
+    width: 1.2em;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__contentAddressLines {
+    display: grid;
+}
+
+.quiqqer-bricks-controls-simpleGoogleMaps__contentAddressLines span:first-child {
+    font-weight: 600;
 }
 
 .simpleGoogleMap-wrapper {
@@ -26,7 +101,7 @@
     display: flex;
     height: 100%;
     justify-content: center;
-    min-height: 300px;
+    min-height: var(--_mapMinHeight);
     position: relative;
 }
 
@@ -53,22 +128,4 @@
 .btn-active-map:active {
     background: #33333311;
     color: #333;
-}
-
-.simpleGoogleMap-nextToEachOther-reverseContent {
-    flex-direction: row-reverse;
-}
-
-@media screen and (max-width: 767px) {
-    .simpleGoogleMap-nextToEachOther {
-        display: block;
-    }
-
-    .simpleGoogleMap-nextToEachOther-mapContainer {
-        margin-bottom: 1em;
-    }
-
-    .simpleGoogleMap-nextToEachOther-contentContainer {
-        margin-left: 0;
-    }
 }

@@ -154,6 +154,10 @@ define('package/quiqqer/bricks/bin/Site/BrickEdit', [
                 for (i = 0, len = controls.length; i < len; i++) {
                     Control = QUI.Controls.getById(controls[i].get('data-quiid'));
 
+                    if (Control && typeof Control.setInheritedBrickSettings === 'function') {
+                        Control.setInheritedBrickSettings(self.$globalBrickSettings);
+                    }
+
                     if (Control && "setProject" in Control) {
                         Control.setProject(Project);
                     }
